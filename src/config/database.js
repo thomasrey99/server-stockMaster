@@ -1,4 +1,6 @@
 const { Sequelize } = require('sequelize');
+const injectModels = require('../utils/injectModels');
+const setUpRelations = require('../utils/setUpRelations');
 require('dotenv').config();
 
 const {
@@ -19,8 +21,14 @@ const database = new Sequelize(DB_URL, {
     loggin: false
 });
 
-database.authenticate()
-    .then(() => console.log('✅ DB connected to Render'))
-    .catch(err => console.error("❌ DB connection error:", err));
+(async () => {
+    try {
+        await injectModels(database);
+    } catch (error) {
+        console.log("Error loading models", error);
+    }
+})();
+
+setUpRelations(database.models);
 
 module.exports = database;
