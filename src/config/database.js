@@ -18,7 +18,7 @@ const database = new Sequelize(DB_URL, {
             rejectUnauthorized: false,
         },
     },
-    loggin: false
+    logging: false
 });
 
 (async () => {
